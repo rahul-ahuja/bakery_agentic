@@ -1,6 +1,6 @@
 from materials_nodes import MaterialsInfo, greeting_node, job_type_node, quantity_node, due_date_node
 from materials_nodes import customer_node, currency_node, vat_node, email_node
-from tools_nodes import bom_node
+from tools_nodes import bom_node, db_query_node
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from PIL import Image
@@ -20,6 +20,7 @@ workflow.add_node("email", email_node)
 
 #add tool nodes to the graph
 workflow.add_node("bom", bom_node)
+workflow.add_node("db_query", db_query_node)
 
 #add edges of materials to the graph
 workflow.add_edge(START, "greetings")
@@ -34,7 +35,8 @@ workflow.add_edge("email", END)
 
 #add edges with tools to the graph
 workflow.add_edge("quantity", "bom")
-workflow.add_edge("bom", END)
+workflow.add_edge("bom", "db_query")
+workflow.add_edge("db_query", END)
 
 app = workflow.compile(checkpointer=InMemorySaver())
 

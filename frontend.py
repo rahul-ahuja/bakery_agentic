@@ -21,13 +21,33 @@ def main():
         interrupt_obj = result["__interrupt__"][0]
         node_id = interrupt_obj.id
         prompt = interrupt_obj.value
-
+        
+        print("\n")
         user_input = input(prompt)
+        print("\n")
+        
         result = app.invoke(Command(resume={node_id: user_input}), config=config)
 
-        print("\nFINAL STATE:")
-        print(result)
+        
+        
+        if 'bom_data' in result: 
+            print('\n bom_data: ', result['bom_data'])
 
+        if 'materials_db' in result: 
+            print('\n materials_db: ', result['materials_db'])
+    
+    print("\n FINAL STATE:")
+    print('\n system_messages: ', result['system_messages'], 
+            '\n error_messages: ', result['error_messages'],
+            '\n job_type: ', result['job_type'],
+            '\n quantity: ', result['quantity'],
+            '\n due_date: ', result['due_date'],
+            '\n customer: ', result['customer'],
+            '\n currency: ', result['currency'],
+            '\n vat_pct: ', result['vat_pct'],
+            '\n email: ', result['email'],
+            '\n bom_data: ', result['bom_data'],
+            '\n materials_db: ', result['materials_db'])
     logging.info(result)
 
 if __name__ == "__main__":
