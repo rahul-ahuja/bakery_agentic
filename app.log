@@ -1,1 +1,19 @@
 2026-01-05 21:11:13,494 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cake'}
+2026-01-05 21:16:17,844 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cake', 'quantity': 24}
+2026-01-05 21:19:58,940 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cupcakes', 'quantity': 24, 'due_date': datetime.date(2030, 12, 12)}
+2026-01-05 21:22:09,205 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cake', 'quantity': 24, 'due_date': datetime.date(2030, 12, 12)}
+2026-01-05 21:39:21,700 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cake', 'quantity': 24, 'due_date': datetime.date(2026, 11, 11)}
+2026-01-05 21:46:30,115 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'pastry_box', 'quantity': 10, 'due_date': datetime.date(2026, 3, 3), 'customer': 'jane', 'currency': 'GBP', 'vat_pct': 0.2}
+2026-01-05 21:53:47,004 - pycountry.db - DEBUG - Currency 'leone' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:53:47,005 - pycountry.db - DEBUG - Currency 'bolívar soberano' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:54:54,969 - pycountry.db - DEBUG - Currency 'leone' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:54:54,969 - pycountry.db - DEBUG - Currency 'bolívar soberano' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:55:07,726 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cupcakes', 'quantity': 21, 'due_date': datetime.date(2026, 3, 3), 'customer': 'link', 'currency': 'EUR', 'vat_pct': 0.2, 'email': 'asd@asd.com'}
+2026-01-05 21:55:35,960 - pycountry.db - DEBUG - Currency 'leone' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:55:35,961 - pycountry.db - DEBUG - Currency 'bolívar soberano' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:57:44,409 - pycountry.db - DEBUG - Currency 'leone' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:57:44,409 - pycountry.db - DEBUG - Currency 'bolívar soberano' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 21:57:59,093 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cupcakes', 'quantity': 21, 'due_date': datetime.date(2026, 5, 5), 'customer': 'ad', 'currency': 'PKR', 'vat_pct': 0.2, 'email': 'aas@c.com'}
+2026-01-05 22:01:34,959 - pycountry.db - DEBUG - Currency 'leone' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 22:01:34,960 - pycountry.db - DEBUG - Currency 'bolívar soberano' already taken in index 'name' and will be ignored. This is an error in the databases.
+2026-01-05 22:04:58,813 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cake', 'quantity': 24, 'due_date': datetime.date(2026, 5, 5), 'customer': 'dan', 'currency': 'GBP', 'vat_pct': 0.13, 'email': 'sar@ad.com'}
