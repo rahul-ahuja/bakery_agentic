@@ -2,10 +2,12 @@ import requests
 from materials_nodes import MaterialsInfo
 from langgraph.types import Command
 from langgraph.graph import END
-from config import material_database_path, labor_rate, markup_pct
+from config import material_database_path, labor_rate, markup_pct, template_path
+from datetime import datetime
 import os
 import sqlite3
 from utils import convert_units, currency_rates
+import chevron
 
 def bom_node(state: MaterialsInfo):
     """Call the BOM API to get material and labour hours"""
@@ -125,3 +127,49 @@ def pricing_node(state: MaterialsInfo):
                            'lines': lines}
 
     return Command(update={"pricing": pricing})
+
+
+def rendering_node(state: MaterialsInfo):
+    """Render the quotation using a template file"""
+    
+    import random
+    pricing = state['pricing']
+    data_map = {
+        'customer_name': state['customer'],
+        'quantity': state['quantity'],
+        'unit_price': f"{pricing['unit_price']:.2f}",
+        'due_date': state['due_date'],
+        'vat_pct': f"{state['vat_pct'] * 100:.2f}",
+        'quote_date': datetime.now().strftime('%Y-%m-%d'),
+        'valid_until': state['due_date'],
+        'company_name': state['customer'],
+        'quote_id': random.randint(1,100), 
+        'job_type': state['job_type'],
+        'currency': state["currency"],
+        'materials_subtotal': f"{pricing['materials_subtotal']:.2f}",
+        'labor_cost': f"{pricing['labor_cost']:.2f}",
+        'labor_rate': float(os.getenv("LABOR_RATE")),
+        'labor_hours': state['bom_data']['labor_hours'],
+        'subtotal': f"{pricing['subtotal_cost']:.2f}",
+        'markup_pct': f"{markup_pct * 100:.2f}",
+        'markup_value': f"{(pricing['subtotal_cost'] * markup_pct):.2f}",
+        'price_before_vat': f"{pricing['price_before_vat']:.2f}",
+        'vat_value': f"{(pricing['price_before_vat'] * state['vat_pct']):.2f}",
+        'total': f"{pricing['total_cost']:.2f}",
+        'lines': pricing['lines'],
+        'notes': f"The currency exchange rate applied at today's rate 1 GBP equal to {currency_rates(state['currency']):.4f} {state['currency']},"
+    }   
+
+    # Render the whole file at once
+    with open(template_path, 'r') as f:
+        render_file = chevron.render(f, data_map)
+        print("\nDisplaying the calculations summary")
+        print(render_file)
+
+    os.makedirs('./out', exist_ok=True)
+    template_rendered_path = f"./out/quote_{data_map['quote_id']}.md"
+    with open(template_rendered_path, 'w') as f:
+        f.write(render_file)
+    
+    print("Quotation rendered and saved to: ", template_rendered_path)
+    return Command(goto=END)

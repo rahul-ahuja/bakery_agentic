@@ -138,8 +138,10 @@ def vat_node(state: MaterialsInfo):
             else:
                 vat_value = float(vat_pct)
                 # If they entered a percentage (20) convert to decimal (0.20)
-                if vat_value > 1:
+                if vat_value >= 1:
                     vat_pct = vat_value / 100
+                else:
+                    vat_pct = vat_value
             break
         except (ValueError, TypeError):
             vat_pct = interrupt("Enter VAT percentage. Please enter a number (e.g., 20 for 20%): ")
