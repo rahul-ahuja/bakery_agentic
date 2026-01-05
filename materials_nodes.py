@@ -19,7 +19,7 @@ class MaterialsInfo(TypedDict, total=False):
     email: str
     bom_data: dict
     materials_db: dict
-
+    pricing: dict
 
 def greeting_node(state: MaterialsInfo):
     """Greet the user """

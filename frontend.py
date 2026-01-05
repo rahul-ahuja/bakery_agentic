@@ -28,13 +28,14 @@ def main():
         
         result = app.invoke(Command(resume={node_id: user_input}), config=config)
 
-        
-        
         if 'bom_data' in result: 
             print('\n bom_data: ', result['bom_data'])
 
         if 'materials_db' in result: 
             print('\n materials_db: ', result['materials_db'])
+
+        if 'pricing' in result: 
+            print('\n pricing: ', result['pricing'])
     
     print("\n FINAL STATE:")
     print('\n system_messages: ', result['system_messages'], 
@@ -47,7 +48,8 @@ def main():
             '\n vat_pct: ', result['vat_pct'],
             '\n email: ', result['email'],
             '\n bom_data: ', result['bom_data'],
-            '\n materials_db: ', result['materials_db'])
+            '\n materials_db: ', result['materials_db'],
+            '\n pricing: ', result['pricing'])
     logging.info(result)
 
 if __name__ == "__main__":
