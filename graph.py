@@ -1,5 +1,5 @@
 from materials_nodes import MaterialsInfo, greeting_node, job_type_node, quantity_node, due_date_node
-from materials_nodes import customer_node, currency_node, vat_node, email_node
+from materials_nodes import customer_node, currency_node, vat_node, email_node, confirmation_router
 from tools_nodes import bom_node, db_query_node, pricing_node, rendering_node
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
@@ -32,7 +32,6 @@ workflow.add_edge("quantity", "currency")
 workflow.add_edge("currency", "vat")
 workflow.add_edge("vat", "customer")
 workflow.add_edge("customer", "due_date")
-workflow.add_edge("due_date", "email")
 workflow.add_edge("email", END)
 
 #add edges with tools to the graph
@@ -40,12 +39,13 @@ workflow.add_edge("quantity", "bom")
 workflow.add_edge("bom", "db_query")
 workflow.add_edge("db_query", "pricing")
 
-workflow.add_edge("rendering", END)
+workflow.add_edge("rendering", "email")
 
 #edges of materials and tools
 workflow.add_edge("vat", "pricing")
 workflow.add_edge("pricing", "due_date")
-workflow.add_edge("due_date", "rendering")
+#workflow.add_edge("due_date", "rendering")
+workflow.add_conditional_edges("due_date", confirmation_router, {"proceed": "rendering", "cancel": END})
 
 app = workflow.compile(checkpointer=InMemorySaver())
 

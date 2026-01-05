@@ -31,13 +31,14 @@ def main():
         if 'bom_data' in result: 
             print('\n bom_data: ', result['bom_data'])
 
-        if 'materials_db' in result: 
+        if 'materials_db' in result:
             print('\n materials_db: ', result['materials_db'])
 
         if 'pricing' in result: 
             print('\n pricing: ', result['pricing'])
     
     print("\n FINAL STATE:")
+
     print('\n system_messages: ', result['system_messages'], 
             '\n error_messages: ', result['error_messages'],
             '\n job_type: ', result['job_type'],
@@ -46,7 +47,6 @@ def main():
             '\n customer: ', result['customer'],
             '\n currency: ', result['currency'],
             '\n vat_pct: ', result['vat_pct'],
-            '\n email: ', result['email'],
             '\n bom_data: ', result['bom_data'],
             '\n materials_db: ', result['materials_db'],
             '\n pricing: ', result['pricing'])

@@ -20,6 +20,7 @@ class MaterialsInfo(TypedDict, total=False):
     bom_data: dict
     materials_db: dict
     pricing: dict
+    confirm: str
 
 def greeting_node(state: MaterialsInfo):
     """Greet the user """
@@ -140,9 +141,12 @@ def vat_node(state: MaterialsInfo):
                 # If they entered a percentage (20) convert to decimal (0.20)
                 if vat_value >= 1:
                     vat_pct = vat_value / 100
-                else:
+                    break
+                elif 0 <= vat_value < 1:
                     vat_pct = vat_value
-            break
+                    break
+                else:
+                    vat_pct = interrupt("Enter VAT percentage. Please enter a number (e.g., 20 for 20%): ")
         except (ValueError, TypeError):
             vat_pct = interrupt("Enter VAT percentage. Please enter a number (e.g., 20 for 20%): ")
     return Command(update={"vat_pct": vat_pct})
@@ -163,3 +167,20 @@ def email_node(state: MaterialsInfo):
         state["email"] = email
 
     return Command(update={"email": email})
+
+
+def confirmation_router(state: MaterialsInfo) -> str:
+    """Route based on user confirmation."""
+
+    if state.get("confirm") is None:
+        confirm = input("Please confirm to proceed (yes/no): ").lower().strip()
+        state["confirm"] = confirm
+
+    confirm = state["confirm"]
+    
+    if confirm in ['yes', 'y']:
+        print("Proceeding with quotation generation...\n")
+        return "proceed"
+    else:
+        print("Quotation cancelled. Exiting process.")
+        return "cancel"
