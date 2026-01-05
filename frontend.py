@@ -50,6 +50,7 @@ def main():
             '\n bom_data: ', result['bom_data'],
             '\n materials_db: ', result['materials_db'],
             '\n pricing: ', result['pricing'])
+    
     logging.info(result)
 
 if __name__ == "__main__":

@@ -39,11 +39,12 @@ workflow.add_edge("email", END)
 workflow.add_edge("quantity", "bom")
 workflow.add_edge("bom", "db_query")
 workflow.add_edge("db_query", "pricing")
-workflow.add_edge("pricing", "rendering")
+
 workflow.add_edge("rendering", END)
 
 #edges of materials and tools
 workflow.add_edge("vat", "pricing")
+workflow.add_edge("pricing", "due_date")
 workflow.add_edge("due_date", "rendering")
 
 app = workflow.compile(checkpointer=InMemorySaver())
