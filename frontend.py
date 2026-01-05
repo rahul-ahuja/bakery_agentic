@@ -1,5 +1,5 @@
 import asyncio
-from materials import MaterialsInfo
+from materials_nodes import MaterialsInfo
 from graph import app
 from langgraph.types import Command
 import logging

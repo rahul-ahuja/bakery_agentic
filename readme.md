@@ -8,8 +8,15 @@ Check out Agentic Quotation Mini-assessment (bakery).pdf file for overview
 conda env create -f environment.yml
 conda activate bakery
 ```
+## 3. Setup the BOM API
 
-## 3. Run the app
+```
+cd resources/bakery_pricing_tool/bakery_pricing_tool/docker-compose.yml
+docker compose up
+```
+
+
+## 3. Run the app from the main repository
 ```
 python frontend.py
 ```
