@@ -19,3 +19,17 @@ def greeting_node(state: MaterialsInfo):
     print("WELCOME! Let's gather the details for your order. \n")
     return Command(update={"system_messages": [("WELCOME! Let's gather the details for your order. ")]})
 
+
+def job_type_node(state: MaterialsInfo):
+    """Collect job type from user"""
+    if state.get("job_type") is None:
+        job_type = interrupt("Enter job type (cupcakes, cake, pastry_box): ").strip().lower()
+        state["job_type"] = job_type
+
+    job_type = state["job_type"]
+
+    while job_type not in ["cupcakes", "cake", "pastry_box"]:
+        job_type = interrupt("\nEnter job type (cupcakes, cake, pastry_box): ").strip().lower()
+        state["job_type"] = job_type
+
+    return Command(update={"job_type": job_type})
