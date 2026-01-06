@@ -2,12 +2,13 @@ import requests
 from materials_nodes import MaterialsInfo
 from langgraph.types import Command
 from langgraph.graph import END
-from config import material_database_path, labor_rate, markup_pct, template_path
+from config import material_database_path, labor_rate, markup_pct, template_path, order_database_path
 from datetime import datetime
 import os
 import sqlite3
 from utils import convert_units, currency_rates
 import chevron
+from db import create_order_table, insert_order
 
 def bom_node(state: MaterialsInfo):
     """Call the BOM API to get material and labour hours"""
@@ -131,6 +132,17 @@ def pricing_node(state: MaterialsInfo):
 
 def rendering_node(state: MaterialsInfo):
     """Render the quotation using a template file"""
+
+    if not os.path.exists(order_database_path):
+        create_order_table()
+
+    quote_id = insert_order(customer = state['customer'], 
+                            email = state['email'], 
+                            due_date = state['due_date'], 
+                            job_type = state['job_type'], 
+                            quantity = state['quantity'], 
+                            currency = state['currency'], 
+                            vat_percentage = state['vat_pct'])
     
     import random
     pricing = state['pricing']
@@ -143,7 +155,7 @@ def rendering_node(state: MaterialsInfo):
         'quote_date': datetime.now().strftime('%Y-%m-%d'),
         'valid_until': state['due_date'],
         'company_name': state['customer'],
-        'quote_id': random.randint(1,100), 
+        'quote_id': quote_id, 
         'job_type': state['job_type'],
         'currency': state["currency"],
         'materials_subtotal': f"{pricing['materials_subtotal']:.2f}",

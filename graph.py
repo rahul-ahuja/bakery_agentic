@@ -32,20 +32,20 @@ workflow.add_edge("quantity", "currency")
 workflow.add_edge("currency", "vat")
 workflow.add_edge("vat", "customer")
 workflow.add_edge("customer", "due_date")
-workflow.add_edge("email", END)
+workflow.add_edge("due_date", "email")
+
 
 #add edges with tools to the graph
 workflow.add_edge("quantity", "bom")
 workflow.add_edge("bom", "db_query")
 workflow.add_edge("db_query", "pricing")
-
-workflow.add_edge("rendering", "email")
+workflow.add_edge("rendering", END)
 
 #edges of materials and tools
 workflow.add_edge("vat", "pricing")
 workflow.add_edge("pricing", "due_date")
 #workflow.add_edge("due_date", "rendering")
-workflow.add_conditional_edges("due_date", confirmation_router, {"proceed": "rendering", "cancel": END})
+workflow.add_conditional_edges("email", confirmation_router, {"proceed": "rendering", "cancel": END})
 
 app = workflow.compile(checkpointer=InMemorySaver())
 
