@@ -9,8 +9,8 @@ import sqlite3
 from utils import convert_units, currency_rates
 import chevron
 from db import create_order_table, insert_order
-from sqlalchemy import create_engine, select, Table, MetaData
-from sqlalchemy.orm import Session
+from sqlalchemy import select, Table, MetaData
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
 
 
@@ -38,25 +38,25 @@ def bom_node(state: MaterialsInfo):
                        goto=END)
     
 
-def db_query_node(state: MaterialsInfo):
+async def db_query_node(state: MaterialsInfo):
     """Query SQLite database for material costs."""
-
-    sync_engine = create_engine(f"sqlite:///{material_database_path}", echo=False)
-    metadata = MetaData()
-
-    def get_materials_table():
-        """Load the materials table."""
-        if 'materials' not in metadata.tables:
-            metadata.reflect(bind=sync_engine, only=['materials'])
-        return metadata.tables['materials']
-
-
+    
     bom_data = state["bom_data"]
     if not bom_data:
         return Command(
             update={"error_messages": [("system", "No BOM data available")]}, 
             goto=END
         )
+    
+    async_engine = create_async_engine(f"sqlite+aiosqlite:///{material_database_path}", echo=False)
+    metadata = MetaData()
+
+    async def get_materials_table():
+        """Lazy load and reflect the materials table."""
+        if 'materials' not in metadata.tables:
+            async with async_engine.begin() as conn:
+                await conn.run_sync(metadata.reflect, only=['materials'])
+        return metadata.tables['materials']
     
     try:
         # Check if database file exists
@@ -70,15 +70,15 @@ def db_query_node(state: MaterialsInfo):
         material_names = [m['name'] for m in bom_data['materials']]
         
         # Get materials table
-        materials = get_materials_table()
+        materials = await get_materials_table()
         
         updated_materials_db = {}
         
         # Query database using SQLAlchemy
-        with Session(sync_engine) as session:
-            # Query all materials
+        async with AsyncSession(async_engine) as session:
+            # Query all materials at once (more efficient)
             stmt = select(materials).where(materials.c.name.in_(material_names))
-            result = session.execute(stmt)
+            result = await session.execute(stmt)
             
             for row in result:
                 updated_materials_db[row.name] = {
@@ -110,8 +110,8 @@ def db_query_node(state: MaterialsInfo):
                 ("system", f"Database error: {e}. Please ensure materials.db exists and has the correct schema.")
             ]}, 
             goto=END
-        )    
-
+        )
+    
 def pricing_node(state: MaterialsInfo):
     """Calculate all pricing componenets"""
 

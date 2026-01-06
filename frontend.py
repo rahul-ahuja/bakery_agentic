@@ -14,8 +14,8 @@ config = {"configurable": {"thread_id": "form-1"}}
 state: MaterialsInfo = {}
 
 
-def main():
-    result = app.invoke(state, config=config)
+async def main():
+    result = await app.ainvoke(state, config=config)
 
     while "__interrupt__" in result:
         interrupt_obj = result["__interrupt__"][0]
@@ -26,7 +26,7 @@ def main():
         user_input = input(prompt)
         print("\n")
         
-        result = app.invoke(Command(resume={node_id: user_input}), config=config)
+        result = await app.ainvoke(Command(resume={node_id: user_input}), config=config)
 
         if 'bom_data' in result: 
             print('\n bom_data: ', result['bom_data'])
@@ -54,4 +54,4 @@ def main():
     logging.info(result)
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
