@@ -1,6 +1,6 @@
 import asyncio
-from materials_nodes import MaterialsInfo
-from graph import app
+from workflow.materials_nodes import MaterialsInfo
+from workflow.graph import app
 from langgraph.types import Command
 import logging
 

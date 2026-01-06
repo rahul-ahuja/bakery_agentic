@@ -1,14 +1,17 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, validator
-from typing import List, Dict, Literal
+from typing import List, Dict, Literal, Optional
 
 app = FastAPI(title="Bakery BOM/Estimation API", version="1.0.0")
 
-JobType = Literal["cupcakes", "cake", "pastry_box"]
+#JobType = Literal["cupcakes", "cake", "pastry_box"]
+JobType = str
 
 class EstimateRequest(BaseModel):
     job_type: JobType
     quantity: int = Field(..., gt=0)
+    materials: Optional[List['Material']]
+    labor_hours: Optional[float] = Field(None, gt=0)
 
     @validator("quantity")
     def _qpos(cls, v):
@@ -27,6 +30,7 @@ class EstimateResponse(BaseModel):
     materials: List[Material]
     labor_hours: float
 
+EstimateRequest.update_forward_refs()
 
 # --- Fixed per-unit BOMs (units chosen to match your SQL costs) ---
 
@@ -103,6 +107,31 @@ def estimate(req: EstimateRequest):
     if req.job_type not in BOM_PER_UNIT:
         raise HTTPException(status_code=400, detail="Unknown job_type")
     return scale_bom(req.job_type, req.quantity)
+
+@app.post("/job-types", response_model=EstimateResponse, status_code=201)
+def add_job_type(req: EstimateRequest):
+    """Add a new job type with its BOM"""
+    # Validate that materials and labor_hours are provided for new job types
+    if req.materials is None or req.labor_hours is None:
+        raise HTTPException(
+            status_code=400,
+            detail="materials and labor_hours are required when adding a new job type"
+        )
+    
+    if req.job_type in BOM_PER_UNIT:
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Job type '{req.job_type}' already exists"
+        )
+    
+    BOM_PER_UNIT[req.job_type] = {
+        "materials": [m.dict() for m in req.materials],
+        "labor_hours": req.labor_hours
+    }
+    
+    # Return estimate using the provided quantity
+    return scale_bom(req.job_type, quantity=req.quantity)
+
 
 @app.get("/healthz")
 def healthz():
