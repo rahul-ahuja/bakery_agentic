@@ -144,7 +144,6 @@ def rendering_node(state: MaterialsInfo):
                             currency = state['currency'], 
                             vat_percentage = state['vat_pct'])
     
-    import random
     pricing = state['pricing']
     data_map = {
         'customer_name': state['customer'],

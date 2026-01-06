@@ -1,42 +1,43 @@
 import sqlite3
 from config import order_database_path
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
+from sqlalchemy.orm import declarative_base, Session
+from datetime import datetime
 
+Base = declarative_base()
+
+class Order(Base):
+    __tablename__ = 'orders'
+    
+    order_number = Column(Integer, primary_key=True, autoincrement=True)
+    customer = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    due_date = Column(DateTime, nullable=True)
+    job_type = Column(String, nullable=False)
+    quantity = Column(Integer, nullable=False)
+    currency = Column(String, nullable=False)
+    vat_percentage = Column(Float, nullable=False)
+
+# Create engine
+engine = create_engine(f"sqlite:///{order_database_path}", echo=False)
 
 def create_order_table():
-    # Connect to database (creates file if it doesn't exist)
-    with sqlite3.connect(order_database_path) as conn:
-        cursor = conn.cursor()
-
-    # Create table with IF NOT EXISTS
-        cursor.execute('''
-            CREATE TABLE IF NOT EXISTS orders (
-                order_number INTEGER PRIMARY KEY AUTOINCREMENT,
-                customer TEXT NOT NULL,
-                email TEXT NOT NULL,
-                due_date TIMESTAMP,
-                job_type TEXT NOT NULL,
-                quantity INTEGER NOT NULL,
-                currency TEXT NOT NULL,
-                vat_percentage REAL NOT NULL
-            )
-        ''')
-
-        # Commit changes and close connection
-        conn.commit()
-
+    """Create orders table if it doesn't exist."""
+    Base.metadata.create_all(engine)
 
 def insert_order(customer, email, due_date, job_type, quantity, currency, vat_percentage):
-    """Insert a new order into the orders table."""
-    with sqlite3.connect(order_database_path) as conn:
-        cursor = conn.cursor()
-        
-        cursor.execute('''
-            INSERT INTO orders (customer, email, due_date, job_type, quantity, currency, vat_percentage)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        ''', (customer, email, due_date, job_type, quantity, currency, vat_percentage))
-        
-        conn.commit()
-        
-        # Get the auto-generated order_number
-        order_number = cursor.lastrowid
-        return order_number    
+    """Insert a new order using SQLAlchemy."""
+    with Session(engine) as session:
+        new_order = Order(
+            customer=customer,
+            email=email,
+            due_date=due_date,
+            job_type=job_type,
+            quantity=quantity,
+            currency=currency,
+            vat_percentage=vat_percentage
+        )
+        session.add(new_order)
+        session.commit()
+        session.refresh(new_order)  # Get the auto-generated order_number
+        return new_order.order_number
