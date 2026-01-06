@@ -12,9 +12,10 @@ from db import create_order_table, insert_order
 from sqlalchemy import select, Table, MetaData
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
+import aiohttp
 
 
-def bom_node(state: MaterialsInfo):
+async def bom_node(state: MaterialsInfo):
     """Call the BOM API to get material and labour hours"""
 
     job_type = state["job_type"]
@@ -24,16 +25,16 @@ def bom_node(state: MaterialsInfo):
         payload = {'job_type': job_type, 'quantity': quantity}
         headers = {'accept': 'application/json', 'Content-Type': 'application/json'}
 
-        response = requests.post('http://0.0.0.0:8000/estimate', json=payload, headers=headers)
-        response.raise_for_status()
-
-        bom_data = response.json()
+        async with aiohttp.ClientSession() as session:
+            async with session.post('http://0.0.0.0:8000/estimate', json=payload, headers=headers) as response:
+                response.raise_for_status()
+                bom_data = await response.json()
         
-        #print(f'Labor hours: ', bom_data['labor_hours'])
-        #print('bom_data materials: ', bom_data['materials'])
+        print(f'Labor hours: ', bom_data['labor_hours'])
+        print('bom_data materials: ', bom_data['materials'])
         return Command(update={"bom_data": bom_data})
     
-    except requests.exceptions.RequestException as e:
+    except aiohttp.ClientError as e:
         return Command(update={"error_messages": [("system", f"Please ensure the API server is running. BOM API error: {e}")]},
                        goto=END)
     

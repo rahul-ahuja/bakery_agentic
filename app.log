@@ -125,3 +125,139 @@
 2026-01-06 13:01:56,954 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): open.er-api.com:443
 2026-01-06 13:01:57,283 - urllib3.connectionpool - DEBUG - https://open.er-api.com:443 "GET /v6/latest/GBP HTTP/1.1" 200 None
 2026-01-06 13:01:57,291 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cupcakes', 'quantity': 24, 'due_date': datetime.date(2026, 6, 6), 'customer': 'man', 'currency': 'USD', 'vat_pct': 0.01, 'email': 'am@ma.com', 'bom_data': {'job_type': 'cupcakes', 'quantity': 24, 'materials': [{'name': 'flour', 'unit': 'kg', 'qty': 1.92}, {'name': 'sugar', 'unit': 'kg', 'qty': 1.44}, {'name': 'butter', 'unit': 'kg', 'qty': 0.96}, {'name': 'eggs', 'unit': 'each', 'qty': 12.0}, {'name': 'milk', 'unit': 'L', 'qty': 1.2}, {'name': 'vanilla', 'unit': 'ml', 'qty': 24.0}, {'name': 'baking_powder', 'unit': 'kg', 'qty': 0.024}], 'labor_hours': 1.2}, 'materials_db': {'baking_powder': {'unit': 'kg', 'unit_cost': 3.0, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'butter': {'unit': 'kg', 'unit_cost': 4.5, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'eggs': {'unit': 'each', 'unit_cost': 0.18, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'flour': {'unit': 'kg', 'unit_cost': 0.9, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'milk': {'unit': 'L', 'unit_cost': 0.6, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'sugar': {'unit': 'kg', 'unit_cost': 0.7, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'vanilla': {'unit': 'ml', 'unit_cost': 0.05, 'currency': 'GBP', 'last_updated': '2025-09-01'}}, 'pricing': {'unit_price': 2.156614902598, 'materials_subtotal': 15.126742703999998, 'labor_cost': 24.293484, 'subtotal_cost': 39.420226704, 'price_before_vat': 51.2462947152, 'total_cost': 51.758757662352004, 'lines': [{'name': 'flour', 'qty': 1.92, 'unit': 'kg', 'unit_cost': 1.2146742, 'line_cost': 2.332174464}, {'name': 'sugar', 'qty': 1.44, 'unit': 'kg', 'unit_cost': 0.9447465999999999, 'line_cost': 1.3604351039999998}, {'name': 'butter', 'qty': 0.96, 'unit': 'kg', 'unit_cost': 6.073371, 'line_cost': 5.83043616}, {'name': 'eggs', 'qty': 12.0, 'unit': 'each', 'unit_cost': 0.24293483999999999, 'line_cost': 2.91521808}, {'name': 'milk', 'qty': 1.2, 'unit': 'L', 'unit_cost': 0.8097827999999999, 'line_cost': 0.9717393599999998}, {'name': 'vanilla', 'qty': 24.0, 'unit': 'ml', 'unit_cost': 0.0674819, 'line_cost': 1.6195656}, {'name': 'baking_powder', 'qty': 0.024, 'unit': 'kg', 'unit_cost': 4.048914, 'line_cost': 0.097173936}]}}
+2026-01-06 14:37:21,525 - asyncio - DEBUG - Using selector: EpollSelector
+2026-01-06 14:37:31,074 - aiosqlite - DEBUG - executing <function connect.<locals>.connector at 0x7f17fb94b240>
+2026-01-06 14:37:31,075 - aiosqlite - DEBUG - operation <function connect.<locals>.connector at 0x7f17fb94b240> completed
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7f17fb92db70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7f17fb90f560>, deterministic=True)
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7f17fb92db70>, 'regexp', 2, <function SQLiteDialect_pysqlite.on_connect.<locals>.regexp at 0x7f17fb90f560>, deterministic=True) completed
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - executing functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7f17fb92db70>, 'floor', 1, <built-in function floor>, deterministic=True)
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - operation functools.partial(<built-in method create_function of sqlite3.Connection object at 0x7f17fb92db70>, 'floor', 1, <built-in function floor>, deterministic=True) completed
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,076 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fc2099c0>, 'PRAGMA read_uncommitted', [])
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fc2099c0>, 'PRAGMA read_uncommitted', []) completed
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fc2099c0>)
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fc2099c0>) completed
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fc2099c0>)
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fc2099c0>) completed
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,077 - aiosqlite - DEBUG - operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,078 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,078 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,078 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", ())
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", ()) completed
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,079 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", ())
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", ()) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.table_xinfo("materials")', ())
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.table_xinfo("materials")', ()) completed
+2026-01-06 14:37:31,080 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,081 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,081 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,081 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,081 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,081 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',))
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',)) completed
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,082 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.foreign_key_list("materials")', ())
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.foreign_key_list("materials")', ()) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA temp.foreign_key_list("materials")', ())
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA temp.foreign_key_list("materials")', ()) completed
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,083 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',))
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',)) completed
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,084 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_list("materials")', ())
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_list("materials")', ()) completed
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,085 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.table_info("materials")', ())
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.table_info("materials")', ()) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,086 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_list("materials")', ())
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_list("materials")', ()) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_info("sqlite_autoindex_materials_1")', ())
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, 'PRAGMA main.index_info("sqlite_autoindex_materials_1")', ()) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,087 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',))
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fb918840>, "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", ('materials',)) completed
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>)
+2026-01-06 14:37:31,088 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fb918840>) completed
+2026-01-06 14:37:31,090 - aiosqlite - DEBUG - executing functools.partial(<built-in method commit of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,090 - aiosqlite - DEBUG - operation functools.partial(<built-in method commit of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,090 - aiosqlite - DEBUG - executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,090 - aiosqlite - DEBUG - operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,093 - aiosqlite - DEBUG - executing functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,093 - aiosqlite - DEBUG - operation functools.partial(<built-in method cursor of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,093 - aiosqlite - DEBUG - executing functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fc2099c0>, 'SELECT materials.id, materials.name, materials.unit, materials.unit_cost, materials.currency, materials.last_updated \nFROM materials \nWHERE materials.name IN (?, ?, ?, ?, ?, ?, ?)', ('flour', 'sugar', 'butter', 'eggs', 'milk', 'vanilla', 'baking_powder'))
+2026-01-06 14:37:31,093 - aiosqlite - DEBUG - operation functools.partial(<built-in method execute of sqlite3.Cursor object at 0x7f17fc2099c0>, 'SELECT materials.id, materials.name, materials.unit, materials.unit_cost, materials.currency, materials.last_updated \nFROM materials \nWHERE materials.name IN (?, ?, ?, ?, ?, ?, ?)', ('flour', 'sugar', 'butter', 'eggs', 'milk', 'vanilla', 'baking_powder')) completed
+2026-01-06 14:37:31,093 - aiosqlite - DEBUG - executing functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fc2099c0>)
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - operation functools.partial(<built-in method fetchall of sqlite3.Cursor object at 0x7f17fc2099c0>) completed
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - executing functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fc2099c0>)
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - operation functools.partial(<built-in method close of sqlite3.Cursor object at 0x7f17fc2099c0>) completed
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - executing functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>)
+2026-01-06 14:37:31,094 - aiosqlite - DEBUG - operation functools.partial(<built-in method rollback of sqlite3.Connection object at 0x7f17fb92db70>) completed
+2026-01-06 14:37:33,818 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): open.er-api.com:443
+2026-01-06 14:37:34,195 - urllib3.connectionpool - DEBUG - https://open.er-api.com:443 "GET /v6/latest/GBP HTTP/1.1" 200 None
+2026-01-06 14:37:52,892 - aiosqlite - DEBUG - executing <function Connection.stop.<locals>.close_and_stop at 0x7f17fb94afc0>
+2026-01-06 14:37:52,893 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): open.er-api.com:443
+2026-01-06 14:37:52,893 - aiosqlite - DEBUG - operation <function Connection.stop.<locals>.close_and_stop at 0x7f17fb94afc0> completed
+2026-01-06 14:37:53,215 - urllib3.connectionpool - DEBUG - https://open.er-api.com:443 "GET /v6/latest/GBP HTTP/1.1" 200 None
+2026-01-06 14:37:53,225 - root - INFO - {'system_messages': ["WELCOME! Let's gather the details for your order. "], 'error_messages': [], 'job_type': 'cupcakes', 'quantity': 24, 'due_date': datetime.date(2026, 6, 6), 'customer': 'fang', 'currency': 'GBP', 'vat_pct': 0.01, 'email': 'fen@fa.com', 'bom_data': {'job_type': 'cupcakes', 'quantity': 24, 'materials': [{'name': 'flour', 'unit': 'kg', 'qty': 1.92}, {'name': 'sugar', 'unit': 'kg', 'qty': 1.44}, {'name': 'butter', 'unit': 'kg', 'qty': 0.96}, {'name': 'eggs', 'unit': 'each', 'qty': 12.0}, {'name': 'milk', 'unit': 'L', 'qty': 1.2}, {'name': 'vanilla', 'unit': 'ml', 'qty': 24.0}, {'name': 'baking_powder', 'unit': 'kg', 'qty': 0.024}], 'labor_hours': 1.2}, 'materials_db': {'baking_powder': {'unit': 'kg', 'unit_cost': 3.0, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'butter': {'unit': 'kg', 'unit_cost': 4.5, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'eggs': {'unit': 'each', 'unit_cost': 0.18, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'flour': {'unit': 'kg', 'unit_cost': 0.9, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'milk': {'unit': 'L', 'unit_cost': 0.6, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'sugar': {'unit': 'kg', 'unit_cost': 0.7, 'currency': 'GBP', 'last_updated': '2025-09-01'}, 'vanilla': {'unit': 'ml', 'unit_cost': 0.05, 'currency': 'GBP', 'last_updated': '2025-09-01'}}, 'pricing': {'unit_price': 1.5979210000000004, 'materials_subtotal': 11.208000000000002, 'labor_cost': 18.0, 'subtotal_cost': 29.208000000000002, 'price_before_vat': 37.970400000000005, 'total_cost': 38.35010400000001, 'lines': [{'name': 'flour', 'qty': 1.92, 'unit': 'kg', 'unit_cost': 0.9, 'line_cost': 1.728}, {'name': 'sugar', 'qty': 1.44, 'unit': 'kg', 'unit_cost': 0.7, 'line_cost': 1.008}, {'name': 'butter', 'qty': 0.96, 'unit': 'kg', 'unit_cost': 4.5, 'line_cost': 4.32}, {'name': 'eggs', 'qty': 12.0, 'unit': 'each', 'unit_cost': 0.18, 'line_cost': 2.16}, {'name': 'milk', 'qty': 1.2, 'unit': 'L', 'unit_cost': 0.6, 'line_cost': 0.72}, {'name': 'vanilla', 'qty': 24.0, 'unit': 'ml', 'unit_cost': 0.05, 'line_cost': 1.2000000000000002}, {'name': 'baking_powder', 'qty': 0.024, 'unit': 'kg', 'unit_cost': 3.0, 'line_cost': 0.07200000000000001}]}}
