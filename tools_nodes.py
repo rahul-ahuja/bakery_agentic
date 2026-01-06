@@ -8,7 +8,7 @@ import os
 import sqlite3
 from utils import convert_units, currency_rates
 import chevron
-from db import create_order_table, insert_order
+from order_db import create_order_table, insert_order
 from sqlalchemy import select, Table, MetaData
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.exc import SQLAlchemyError

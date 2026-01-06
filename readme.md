@@ -20,3 +20,18 @@ docker compose up
 ```
 python frontend.py
 ```
+
+## 4. Change the default values such as rates or percentage
+
+Create .env file with the following content;
+```
+MATERIAL_DATABASE_PATH=XX
+ORDER_DATABASE_PATH=XX
+TEMPLATE_PATH=XX
+LABOR_RATE=XX
+MARKUP_PCT=XX
+VAT_PCT=XX
+CURRENCY=XX
+```
+Alternatively you can export above into the terminal as an environmental variables
+
