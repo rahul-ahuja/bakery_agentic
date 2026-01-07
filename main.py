@@ -28,29 +28,6 @@ async def main():
         
         result = await app.ainvoke(Command(resume={node_id: user_input}), config=config)
 
-        if 'bom_data' in result: 
-            print('\n bom_data: ', result['bom_data'])
-
-        if 'materials_db' in result:
-            print('\n materials_db: ', result['materials_db'])
-
-        if 'pricing' in result: 
-            print('\n pricing: ', result['pricing'])
-    
-    print("\n FINAL STATE:")
-
-    print('\n system_messages: ', result['system_messages'], 
-            '\n error_messages: ', result['error_messages'],
-            '\n job_type: ', result['job_type'],
-            '\n quantity: ', result['quantity'],
-            '\n due_date: ', result['due_date'],
-            '\n customer: ', result['customer'],
-            '\n currency: ', result['currency'],
-            '\n vat_pct: ', result['vat_pct'],
-            '\n bom_data: ', result['bom_data'],
-            '\n materials_db: ', result['materials_db'],
-            '\n pricing: ', result['pricing'])
-    
     logging.info(result)
 
 if __name__ == "__main__":
