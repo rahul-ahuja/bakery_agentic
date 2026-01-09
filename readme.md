@@ -30,7 +30,7 @@
 
 Check out Agentic Quotation Mini-assessment (bakery).pdf file for overview
 
-## 1. Setting up the project by conda
+## 3. Setting up the project by conda
 
 ```
 conda env create -f environment.yml
@@ -64,12 +64,12 @@ VAT_PCT=XX
 CURRENCY=XX
 ```
 
-Alternatively you can export above into the terminal as an environmental variables
+Alternatively you can export above into the terminal as an environment variables
 
 ## 7. Add a new material. Below is an example
 
 ```
-python db_scripts/db.py --material 'banana' --unit 'g' --cost 0.4
+python -m db.db_script --material 'banana' --unit 'g' --cost 0.4
 ```
 
 ## 8. Add a new job type using HTTP POST Request and then run GET request to see the list of job types by the BOM API
@@ -96,10 +96,23 @@ curl http://localhost:8000/job-types
 ## 9. Limitations
 
 ```
-i. Monitoring, Debugging and Analyzing tools and visualization dashboard for observability. Tools like LangSmith, Langfuse are useful. 
-ii. Works locally only. There's no gurantee that this app will work on someone else's machine. We can dockerize the app for reproducubility. We can put the web frontend and serve in the internet. Cloud platforms like Heroku, AWS or other vendors can be used. 
+
+i. Monitoring, Debugging and Analyzing tools and visualization dashboard for observability. 
+Tools like LangSmith, Langfuse are useful. 
+
+ii. Works locally only. There's no gurantee that this app will work on someone else's machine. 
+We can dockerize the app for reproducubility. We can put the web frontend and serve in the internet. 
+Cloud platforms like Heroku, AWS or other vendors can be used. 
+
 iii. No scalability. What if there are million of users interacting with the app at the same time. 
-iv. The app was build by myself. Software engineering is also about collaboration where we review and test each other's codes. Opening of Pull Requests and Issues on Github are some of the ways to collaborate.   
-v. No thorough testing has been done. Unit tests, Integration tests, Stress Tests. CI/CD pipelines should be configured
+
+iv. The app was build by myself. Software engineering is also about collaboration where we review 
+and test each other's codes. Opening of Pull Requests and Issues on Github are some of the ways 
+to collaborate.   
+
+v. No thorough testing has been done. Unit tests, Integration tests, Stress Tests. 
+CI/CD pipelines should be configured
+
 vi. Application security concerns if deployed into the internet
+
 ```
