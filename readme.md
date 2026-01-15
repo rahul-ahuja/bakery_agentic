@@ -28,7 +28,15 @@
 
 ## 2. Overview
 
-Check out Agentic Quotation Mini-assessment (bakery).pdf file for overview
+Build a small agent that proactively gathers job details from a user and then orchestrates three simple 
+tools to produce a professional quotation document for a bakery order.
+Tools/resources integrated: 
+
+1) SQL material-costs DB
+2) Pricing/BOM tool API (very simple)
+3) Quotation template (fill and export)
+
+The agent should ask missing details, call tools, calculate prices, and output a ready-to-send quote.
 
 ## 3. Setting up the project by conda
 
