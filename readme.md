@@ -28,7 +28,7 @@
 
 ## 2. Overview
 
-Build a small agent that proactively gathers job details from a user and then orchestrates three simple 
+Building a small agent that proactively gathers job details from a user and then orchestrates three simple 
 tools to produce a professional quotation document for a bakery order.
 Tools/resources integrated: 
 
@@ -36,7 +36,7 @@ Tools/resources integrated:
 2) Pricing/BOM tool API (very simple)
 3) Quotation template (fill and export)
 
-The agent should ask missing details, call tools, calculate prices, and output a ready-to-send quote.
+The agent asks missing details, call tools, calculate prices, and output a ready-to-send quote.
 
 ## 3. Setting up the project by conda
 
